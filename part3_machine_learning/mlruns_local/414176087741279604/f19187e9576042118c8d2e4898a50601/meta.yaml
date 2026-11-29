@@ -1,0 +1,14 @@
+artifact_uri: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/414176087741279604/f19187e9576042118c8d2e4898a50601/artifacts
+end_time: 1795955442395
+entry_point_name: ''
+experiment_id: '414176087741279604'
+lifecycle_stage: active
+run_id: f19187e9576042118c8d2e4898a50601
+run_name: kmeans-k7
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795955442386
+status: 3
+tags: []
+user_id: root

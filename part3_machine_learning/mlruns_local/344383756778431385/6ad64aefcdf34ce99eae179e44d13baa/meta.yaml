@@ -1,0 +1,14 @@
+artifact_uri: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/344383756778431385/6ad64aefcdf34ce99eae179e44d13baa/artifacts
+end_time: 1795955421574
+entry_point_name: ''
+experiment_id: '344383756778431385'
+lifecycle_stage: active
+run_id: 6ad64aefcdf34ce99eae179e44d13baa
+run_name: classifier-logistic_regression
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795955421556
+status: 3
+tags: []
+user_id: root

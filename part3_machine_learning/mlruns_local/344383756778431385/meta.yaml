@@ -1,0 +1,9 @@
+artifact_location: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/344383756778431385
+creation_time: 1795955412428
+effective_trace_archival_retention: null
+experiment_id: '344383756778431385'
+last_update_time: 1795955412428
+lifecycle_stage: active
+name: traffic-supervised
+trace_location: null
+workspace: default

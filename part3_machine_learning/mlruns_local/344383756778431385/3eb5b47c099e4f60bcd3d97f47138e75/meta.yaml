@@ -1,0 +1,14 @@
+artifact_uri: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/344383756778431385/3eb5b47c099e4f60bcd3d97f47138e75/artifacts
+end_time: 1795955412929
+entry_point_name: ''
+experiment_id: '344383756778431385'
+lifecycle_stage: active
+run_id: 3eb5b47c099e4f60bcd3d97f47138e75
+run_name: regressor-ridge
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795955412917
+status: 3
+tags: []
+user_id: root

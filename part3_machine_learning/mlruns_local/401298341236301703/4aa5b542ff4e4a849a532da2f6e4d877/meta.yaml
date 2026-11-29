@@ -1,0 +1,14 @@
+artifact_uri: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/401298341236301703/4aa5b542ff4e4a849a532da2f6e4d877/artifacts
+end_time: 1795955444866
+entry_point_name: ''
+experiment_id: '401298341236301703'
+lifecycle_stage: active
+run_id: 4aa5b542ff4e4a849a532da2f6e4d877
+run_name: drift-simulation-2018
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795955444856
+status: 3
+tags: []
+user_id: root

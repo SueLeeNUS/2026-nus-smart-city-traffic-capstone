@@ -1,0 +1,67 @@
+2026/11/29 12:30:12 INFO mlflow.tracking.fluent: Experiment with name 'traffic-supervised' does not exist. Creating a new experiment.
+2026-11-29 12:30:12,459 | INFO    | src.features | Chronological split: train 33998 rows (<=2017), test 6533 rows (2018); 44 rows in the 22-24 July 2016 outage window excluded from both
+2026-11-29 12:30:12,479 | INFO    | src.supervised | Regression baseline (hour-of-week mean): {'MAE': 264.4514292026793, 'RMSE': np.float64(468.0067670534597), 'R2': 0.9438157906607634}
+2026-11-29 12:30:12,533 | INFO    | src.supervised | Regressor ridge test metrics: {'MAE': 829.635, 'RMSE': np.float64(1052.936), 'R2': 0.716}
+2026-11-29 12:30:12,931 | INFO    | src.tracking | Tracked run 'regressor-ridge' in experiment 'traffic-supervised' [mlflow]
+2026-11-29 12:30:14,824 | INFO    | src.supervised | Regressor random_forest test metrics: {'MAE': 224.19, 'RMSE': np.float64(384.301), 'R2': 0.962}
+2026-11-29 12:30:14,859 | INFO    | src.tracking | Tracked run 'regressor-random_forest' in experiment 'traffic-supervised' [mlflow]
+2026-11-29 12:30:21,101 | INFO    | src.supervised | Saved figure /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/regression_permutation_importance.png
+2026-11-29 12:30:21,421 | INFO    | src.supervised | Saved figure /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/rf_week_actual_vs_predicted.png
+2026-11-29 12:30:21,447 | INFO    | src.features | Chronological split: train 33998 rows (<=2017), test 6533 rows (2018); 44 rows in the 22-24 July 2016 outage window excluded from both
+2026-11-29 12:30:21,450 | INFO    | src.supervised | High-risk test positives: 594 of 6533 (9.1%); never-high-risk accuracy would be 90.9%
+2026-11-29 12:30:21,555 | INFO    | src.supervised | Classifier logistic_regression: precision=0.223 recall=0.678 PR-AUC=0.284
+2026-11-29 12:30:21,576 | INFO    | src.tracking | Tracked run 'classifier-logistic_regression' in experiment 'traffic-supervised' [mlflow]
+2026-11-29 12:30:24,301 | INFO    | src.supervised | Classifier random_forest: precision=0.321 recall=0.734 PR-AUC=0.409
+2026-11-29 12:30:24,329 | INFO    | src.tracking | Tracked run 'classifier-random_forest' in experiment 'traffic-supervised' [mlflow]
+2026-11-29 12:30:26,663 | INFO    | src.supervised | Ablation (time features only): PR-AUC=0.262 precision=0.239
+2026-11-29 12:30:26,831 | INFO    | src.supervised | Saved figure /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/classifier_precision_recall.png
+2026-11-29 12:30:29,109 | INFO    | src.supervised | Saved figure /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/classifier_permutation_importance.png
+2026/11/29 12:30:29 INFO mlflow.tracking.fluent: Experiment with name 'traffic-unsupervised' does not exist. Creating a new experiment.
+2026-11-29 12:30:29,132 | INFO    | src.features | Chronological split: train 33998 rows (<=2017), test 6533 rows (2018); 44 rows in the 22-24 July 2016 outage window excluded from both
+2026-11-29 12:30:40,661 | INFO    | src.unsupervised | Silhouette-maximising k = 7
+2026-11-29 12:30:42,241 | INFO    | src.unsupervised | Cluster 2: Overnight, weekday, quiet, clear-to-cloudy (18.3% of hours, mean 851 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 5: Overnight, weekday, quiet, adverse weather (11.0% of hours, mean 979 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 3: Late evening, weekday, moderate, clear-to-cloudy (16.7% of hours, mean 2569 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 0: Evening peak, weekday, busy, adverse weather (7.4% of hours, mean 4130 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 1: Morning peak, weekday, busy, clear-to-cloudy (18.1% of hours, mean 4766 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 4: Morning peak, weekday, busy, adverse weather (9.2% of hours, mean 4805 vehicles/h)
+2026-11-29 12:30:42,242 | INFO    | src.unsupervised | Cluster 6: Evening peak, weekday, peak, clear-to-cloudy (19.2% of hours, mean 5132 vehicles/h)
+2026-11-29 12:30:42,396 | INFO    | src.tracking | Tracked run 'kmeans-k7' in experiment 'traffic-unsupervised' [mlflow]
+2026-11-29 12:30:42,518 | INFO    | src.unsupervised | Mined 20 rules predicting congestion=High from 40575 transactions (base rate 0.151)
+2026-11-29 12:30:42,521 | INFO    | src.unsupervised | Rule: When time=evening peak AND day=weekday, high congestion (>5500 veh/h) occurs in 62% of hours, 4.12 times the overall rate of 15%.
+2026-11-29 12:30:42,521 | INFO    | src.unsupervised | Rule: When time=morning peak AND day=weekday, high congestion (>5500 veh/h) occurs in 56% of hours, 3.72 times the overall rate of 15%.
+2026-11-29 12:30:42,522 | INFO    | src.unsupervised | Rule: When time=morning peak AND weather=low visibility, high congestion (>5500 veh/h) occurs in 47% of hours, 3.14 times the overall rate of 15%.
+2026-11-29 12:30:42,533 | INFO    | src.tracking | Tracked run 'association-rules' in experiment 'traffic-unsupervised' [mlflow]
+2026-11-29 12:30:42,543 | WARNING | src.responsible_ai | Coverage: years with under 60% of hours recorded: [2012, 2014, 2015]
+2026-11-29 12:30:42,559 | INFO    | src.features | Chronological split: train 33998 rows (<=2017), test 6533 rows (2018); 44 rows in the 22-24 July 2016 outage window excluded from both
+2026-11-29 12:30:42,983 | INFO    | src.responsible_ai | Group performance written for 6 groups
+2026/11/29 12:30:42 INFO mlflow.tracking.fluent: Experiment with name 'traffic-mlops' does not exist. Creating a new experiment.
+2026-11-29 12:30:42,998 | INFO    | src.mlops | Wrote model version table with 4 entries
+2026-11-29 12:30:43,016 | INFO    | src.features | Chronological split: train 33998 rows (<=2017), test 6533 rows (2018); 44 rows in the 22-24 July 2016 outage window excluded from both
+2026-11-29 12:30:44,497 | INFO    | src.mlops | Reference MAE on 2017 (trained <=2016): 240.2 vehicles/h
+2026-11-29 12:30:44,619 | WARNING | src.mlops | Drift ALERT for 2018-01: worst PSI 0.042, MAE change +29.6%
+2026-11-29 12:30:44,623 | INFO    | src.mlops | Drift WARN for 2018-02: worst PSI 0.128, MAE change +3.4%
+2026-11-29 12:30:44,627 | WARNING | src.mlops | Drift ALERT for 2018-03: worst PSI 0.521, MAE change -6.4%
+2026-11-29 12:30:44,632 | WARNING | src.mlops | Drift ALERT for 2018-04: worst PSI 0.571, MAE change +31.5%
+2026-11-29 12:30:44,636 | WARNING | src.mlops | Drift ALERT for 2018-05: worst PSI 0.523, MAE change -20.1%
+2026-11-29 12:30:44,640 | WARNING | src.mlops | Drift ALERT for 2018-06: worst PSI 0.254, MAE change -31.8%
+2026-11-29 12:30:44,645 | INFO    | src.mlops | Drift PASS for 2018-07: worst PSI 0.030, MAE change -19.5%
+2026-11-29 12:30:44,650 | INFO    | src.mlops | Drift WARN for 2018-08: worst PSI 0.140, MAE change -26.4%
+2026-11-29 12:30:44,654 | INFO    | src.mlops | Drift WARN for 2018-09: worst PSI 0.102, MAE change -19.5%
+2026-11-29 12:30:44,867 | INFO    | src.tracking | Tracked run 'drift-simulation-2018' in experiment 'traffic-mlops' [mlflow]
+2026-11-29 12:30:45,152 | INFO    | src.deep_learning | LSTM windows: 22624 train, 6247 test (contiguous 24-hour sequences only)
+/content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/src/deep_learning.py:80: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  total += float(loss) * len(xb)
+2026-11-29 12:30:55,181 | INFO    | src.deep_learning | LSTM epoch 1 training MSE 0.4190
+2026-11-29 12:30:55,694 | INFO    | src.deep_learning | LSTM epoch 2 training MSE 0.1015
+2026-11-29 12:30:56,209 | INFO    | src.deep_learning | LSTM epoch 3 training MSE 0.0639
+2026-11-29 12:30:56,717 | INFO    | src.deep_learning | LSTM epoch 4 training MSE 0.0463
+2026-11-29 12:30:57,264 | INFO    | src.deep_learning | LSTM epoch 5 training MSE 0.0371
+2026-11-29 12:30:57,302 | INFO    | src.deep_learning | LSTM 2018 MAE 229.2 vs persistence 588.4
+2026-11-29 12:31:08,970 | INFO    | src.deep_learning | Surrogate fidelity on 2018 (R2 against the LSTM): 0.995
+/content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/src/deep_learning.py:180: FutureWarning: The NumPy global RNG was seeded by calling `np.random.seed`. In a future version this function will no longer use the global RNG. Pass `rng` explicitly to opt-in to the new behaviour and silence this warning.
+  shap.summary_plot(values, data, feature_names=[LABELS.get(n, n) for n in names], show=False)
+2026-11-29 12:31:10,730 | INFO    | src.deep_learning | Saved figure: /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/lstm_shap_beeswarm.png
+2026-11-29 12:31:10,912 | INFO    | src.deep_learning | Saved figure: /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/outputs/figures/lstm_shap_importance.png
+2026-11-29 12:31:10,916 | INFO    | run_all | Pipeline finished. Log written to /content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/logs/pipeline.log

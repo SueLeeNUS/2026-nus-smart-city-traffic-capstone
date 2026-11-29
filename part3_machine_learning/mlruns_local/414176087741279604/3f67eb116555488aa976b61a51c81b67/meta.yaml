@@ -1,0 +1,14 @@
+artifact_uri: file:///content/2026-nus-smart-city-traffic-capstone/part3_machine_learning/mlruns_local/414176087741279604/3f67eb116555488aa976b61a51c81b67/artifacts
+end_time: 1795955442532
+entry_point_name: ''
+experiment_id: '414176087741279604'
+lifecycle_stage: active
+run_id: 3f67eb116555488aa976b61a51c81b67
+run_name: association-rules
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795955442523
+status: 3
+tags: []
+user_id: root
