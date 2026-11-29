@@ -44,6 +44,20 @@ discussed in `BIAS_AND_FAIRNESS_REPORT.md`, section 2.
 Each hour keeps its most severe weather label (the Part 2 rule). This gives **3,133 of 40,575 hours (7.7%)**.
 A first-row-in-file rule would give 2,964 (7.3%) instead; it is not used here.
 
+## Saved models
+
+The trained models are in `models/` (saved with scikit-learn 1.9 and joblib; `python run_all.py` recreates them):
+
+| File | Model | 2018 test result |
+|---|---|---|
+| `random_forest_regressor.joblib` | Traffic volume, production model (served by the API) | MAE 224.0, R² 0.962 |
+| `ridge_regressor.joblib` | Traffic volume, baseline | MAE 829.6, R² 0.716 |
+| `random_forest_classifier.joblib` | High-risk hour, production model | PR-AUC 0.413, recall 0.727 |
+| `logistic_regression_classifier.joblib` | High-risk hour, baseline | PR-AUC 0.284, recall 0.678 |
+
+The LSTM is trained in the Colab notebook and is not saved as a file; its results are in
+`outputs/metrics/lstm_metrics.csv` and the notebook's saved outputs.
+
 ## Inputs and outputs
 
 - **Input:** `data/processed/traffic_clean.csv`, copied unchanged from the Part 2 output (40,575 hourly rows, 9 columns).

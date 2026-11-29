@@ -15,6 +15,9 @@ and checks predictive models on the cleaned data.
 | [`part2_python/`](part2_python/) | Cleaning pipeline, feature engineering, five figures, a command-line app, logging | its [README](part2_python/README.md) |
 | [`part3_machine_learning/`](part3_machine_learning/) | Traffic-volume and congestion-risk models, clustering, association rules, deep learning, drift monitor, bias report | its [README](part3_machine_learning/README.md) |
 
+**Final report:** [`final_capstone_report.pdf`](final_capstone_report.pdf) covers the methodology and findings of
+every task across all three parts in five pages.
+
 Each part has its own README with the full detail. This page gives the decisions that connect them and the headline
 results.
 
