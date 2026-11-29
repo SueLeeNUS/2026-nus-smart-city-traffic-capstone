@@ -1,11 +1,11 @@
 """Deep learning and explainability: an LSTM forecaster, explained with SHAP on a surrogate tree.
 
-STATUS: written, not executed in the build sandbox. PyTorch and SHAP could not be installed there
-(the package index was blocked). To run it locally:
+Run on Google Colab with colab/Part3_DeepLearning_MLflow.ipynb (the saved notebook keeps its outputs).
+To run it on your own machine instead:
     pip install torch shap
     python -m src.deep_learning
-Results and figures will then appear in outputs/. Until that run is done, treat the deep-learning
-line of the report as unverified.
+Results go to outputs/metrics/ (lstm_metrics.csv, lstm_surrogate_importance.csv) and the SHAP charts
+to outputs/figures/ (lstm_shap_importance.png, lstm_shap_beeswarm.png).
 
 Design choices:
 - Forecasting, not classification: the LSTM takes the previous 24 hours and predicts the next hour.
@@ -126,16 +126,66 @@ def run() -> dict:
         sv = explainer.shap_values(S_te[:2000])
         importance = pd.Series(np.abs(sv).mean(0), index=names).sort_values(ascending=False)
         method = "SHAP (TreeExplainer on surrogate)"
+        _save_shap_beeswarm(shap, sv, S_te[:2000], names)
     except ImportError:
         logger.warning("shap not installed; falling back to impurity-based importance on the surrogate")
         importance = pd.Series(surrogate.feature_importances_, index=names).sort_values(ascending=False)
         method = "impurity importance on surrogate (SHAP not installed)"
 
     importance.to_csv(config.METRIC_DIR / "lstm_surrogate_importance.csv", header=["mean_abs_importance"])
+    _save_importance_chart(importance, method)
     pd.DataFrame([{"model": "lstm", "mae_2018": lstm_mae, "fidelity_r2_surrogate": fidelity,
                    "persistence_mae_2018": naive_mae, "explain_method": method}]
                  ).to_csv(config.METRIC_DIR / "lstm_metrics.csv", index=False)
     return {"lstm_mae": lstm_mae, "persistence_mae": naive_mae, "fidelity": fidelity, "importance": importance}
+
+
+LABELS = {
+    "last_traffic_volume": "Traffic, previous hour", "last_temp": "Temperature, previous hour",
+    "last_rain_1h": "Rainfall, previous hour", "last_clouds_all": "Cloud cover, previous hour",
+    "last_hour_sin": "Hour of day (sine)", "last_hour_cos": "Hour of day (cosine)",
+    "last_is_weekend": "Weekend flag, previous hour", "mean_traffic_24h": "24-hour mean traffic",
+    "std_traffic_24h": "24-hour traffic spread (std)", "min_traffic_24h": "24-hour min traffic",
+    "max_traffic_24h": "24-hour max traffic",
+}
+
+
+def _save_importance_chart(importance: pd.Series, method: str) -> None:
+    """Horizontal bar chart of mean absolute SHAP importance, largest at the top."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    path = config.FIGURE_DIR / "lstm_shap_importance.png"
+    data = importance.sort_values()
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.barh([LABELS.get(n, n) for n in data.index], data.values, color="#2a6f97")
+    ax.set_xlabel("Mean |SHAP value| (scaled traffic units)")
+    ax.set_title("What drives the LSTM's traffic forecast\n" + method, fontsize=11)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    logger.info("Saved figure: %s", path)
+
+
+def _save_shap_beeswarm(shap, values, data, names) -> None:
+    """SHAP summary (beeswarm) plot: each dot is one 2018 hour, colour shows the input's value."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    path = config.FIGURE_DIR / "lstm_shap_beeswarm.png"
+    try:
+        shap.summary_plot(values, data, feature_names=[LABELS.get(n, n) for n in names], show=False)
+        plt.title("SHAP values for the LSTM surrogate, 2018 test hours", fontsize=11)
+        plt.tight_layout()
+        plt.savefig(path, dpi=150)
+        logger.info("Saved figure: %s", path)
+    except Exception as exc:  # a plotting problem should never stop the pipeline
+        logger.warning("SHAP beeswarm plot not saved (%s)", exc)
+    finally:
+        plt.close("all")
 
 
 def model_predict_train(model, X_tr):

@@ -143,12 +143,18 @@ python run_all.py                  # full pipeline; logs to logs/pipeline.log
 python -m unittest discover -s tests -v
 ```
 
-Deep learning and MLflow could not run in the environment this project was written in (no PyPI access there), so
-they were run separately on Google Colab (`!pip install shap mlflow`; PyTorch is pre-installed there) and the
-results above are from that run. The notebook used for that run is included at `colab/Part3_DeepLearning_MLflow.ipynb`
-— it installs the extra packages, uploads this project, runs the tests and the full pipeline, and prints the
-deep-learning and MLflow results. To repeat it: open that notebook in Colab, run it, and upload this folder
-(as a zip) when prompted. 
+The deep learning, SHAP, MLflow and FastAPI steps were run on Google Colab (PyTorch is pre-installed there).
+The notebook `colab/Part3_DeepLearning_MLflow.ipynb` is saved **with its outputs**, so the results can be checked
+without re-running it. It installs the extra packages, clones this repository, runs the tests and the full
+pipeline, shows the LSTM results and SHAP charts, lists the MLflow runs with their parameters and metrics, and
+tests the API with real requests. To repeat it, open the notebook in Colab and choose *Runtime → Run all*.
+
+Where to find the evidence from that run:
+
+- **MLflow records:** `mlruns_local/` (one folder per experiment and run, holding its parameters, metrics and
+  tags; the large saved model files are left out).
+- **SHAP charts:** `outputs/figures/lstm_shap_importance.png` and `outputs/figures/lstm_shap_beeswarm.png`.
+- **Full run log:** `outputs/colab_run_log.txt`. 
 
 **A version note for anyone re-running this on Colab or a newer machine:** MLflow 2.x+ refuses its plain-folder
 tracking backend by default and raises an error instead of simply not being available. `src/tracking.py` sets
