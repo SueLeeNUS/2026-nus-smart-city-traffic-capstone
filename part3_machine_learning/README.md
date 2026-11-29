@@ -5,6 +5,53 @@ Sook Jing Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Min
 This folder builds the Part 3 models on the cleaned hourly file produced in Part 2. It predicts traffic volume,
 flags high-risk hours, looks for patterns, monitors drift and runs a small recommendation tool.
 
+## Project structure
+
+```
+part3_machine_learning/
+├── colab/
+│   └── Part3_DeepLearning_MLflow.ipynb   # Colab notebook, saved with outputs: tests, full run, LSTM, SHAP, MLflow, API test
+├── data/processed/traffic_clean.csv      # input: the cleaned hourly file from Part 2
+├── models/                               # 4 trained models (.joblib), see "Saved models" below
+├── mlruns_local/                         # MLflow records: 3 experiments, 7 runs (parameters, metrics, tags)
+├── outputs/
+│   ├── figures/                          # 9 charts (model results, clusters, drift, SHAP)
+│   ├── metrics/                          # 14 result tables (scores, rules, drift, bias, model versions)
+│   └── colab_run_log.txt                 # full log of the Colab run
+├── src/
+│   ├── config.py                         # constants: dates, thresholds, weather lists, folders
+│   ├── data_prep.py                      # loading, outage-window exclusion, chronological split
+│   ├── features.py                       # feature building and the high_risk proxy label
+│   ├── supervised.py                     # regression and classification models
+│   ├── unsupervised.py                   # k-means clustering and association rules
+│   ├── deep_learning.py                  # LSTM, surrogate model and SHAP charts
+│   ├── tracking.py                       # MLflow wrapper
+│   ├── mlops.py                          # model version table and monthly drift monitor (PASS / WARN / ALERT)
+│   ├── responsible_ai.py                 # coverage and error-by-group tables for the bias report
+│   ├── serving.py                        # loads the production model and makes one prediction
+│   ├── api.py                            # FastAPI deployment mock-up
+│   └── cli.py                            # recommendation tool (best time to travel)
+├── tests/                                # 16 tests of the project's rules (one row per hour, split, leakage)
+├── run_all.py                            # runs the whole pipeline in order
+├── REPORT.md                             # Part 3 methodology and findings
+├── BIAS_AND_FAIRNESS_REPORT.md           # bias, fairness, governance and sustainability
+└── requirements.txt
+```
+
+The capstone brief suggests folder names for Part 3. This project groups the code in `src/` instead, so each
+suggested folder maps to the following:
+
+| Suggested in the brief | Where it is in this project |
+|---|---|
+| `notebooks/` | `colab/Part3_DeepLearning_MLflow.ipynb` |
+| `models/` | `models/` |
+| `mlflow/` | `mlruns_local/` (records) and `src/tracking.py` (code) |
+| `deployment/` | `src/api.py` and `src/serving.py`; tested in the Colab notebook, Step 7 |
+| `recommendation_system/` | `src/cli.py` (`python -m src.cli recommend ...`) |
+| `monitoring/` | `src/mlops.py`; results in `outputs/metrics/drift_monthly_2018.csv` and `outputs/figures/drift_monthly_mae.png` |
+| `responsible_ai_report.pdf` | `BIAS_AND_FAIRNESS_REPORT.md` |
+| Final capstone report | `../final_capstone_report.pdf` (top of the repository), with Part 3 detail in `REPORT.md` |
+
 ## Decisions a reader must know
 
 These rules shape every number in this folder.
@@ -138,7 +185,7 @@ Outputs: `outputs/metrics/lstm_metrics.csv`, `outputs/metrics/lstm_surrogate_imp
   still raise an ALERT. Most of these (March, May, June, and part of April) are driven by a genuine shift in that
   year's temperature readings against the same calendar month in the training years, while the model's own
   prediction error in those months was flat or better than the 2017 reference. Only January (and part of April)
-  shows the model's own prediction error rising against the 2017 reference (+29.6% in January, +31.9% in April)
+  shows the model's own prediction error rising against the 2017 reference (+29.7% in January, +31.9% in April)
   with no matching temperature shift behind it — that is the one case that is genuinely "the model getting worse,"
   not just the weather that year looking different.
 - **Experiment tracking:** every supervised, clustering and drift run is logged to MLflow (`mlruns_local/`), 7 runs
