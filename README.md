@@ -85,7 +85,7 @@ python cli_app/traffic_app.py compare
 
 # Part 3
 cd part3_machine_learning
-pip install pandas numpy scikit-learn matplotlib joblib
+pip install -r requirements.txt
 python run_all.py
 python -m unittest discover -s tests -v
 ```

@@ -1,11 +1,11 @@
 """FastAPI mock: serves the production regressor. Thin wrapper; the logic lives in src/serving.py.
 
-Run locally:  uvicorn src.api:app --reload
-Sample request:
+Run locally (from part3_machine_learning/, after `python run_all.py` has saved the models):
+  pip install fastapi uvicorn
+  uvicorn src.api:app --reload
+Then open http://127.0.0.1:8000/docs to try it in the browser, or send a request:
   curl -X POST http://127.0.0.1:8000/predict/volume -H "Content-Type: application/json" \
        -d '{"datetime": "2018-03-14 16:00:00", "temp": 280.0, "weather_main": "Clear"}'
-
-NOTE: fastapi is not installed in the build sandbox, so this module has been syntax-checked only.
 """
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel

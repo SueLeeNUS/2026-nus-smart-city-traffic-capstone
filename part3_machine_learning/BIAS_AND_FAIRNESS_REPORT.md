@@ -4,7 +4,7 @@ title: "Part 3: Bias and Fairness Report"
 
 # Bias and Fairness Report
 
-Sue Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
+Sook Jing Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
 
 All numbers below come from the Part 3 pipeline run on the Part 2 cleaned file. The test year is 2018; the
 22–24 July 2016 outage window (44 hours) is excluded from training and test throughout.
@@ -85,10 +85,11 @@ run). Two confounds were separated from genuine drift before judging stability:
   rain; it is flagged separately, and any rain-related figure for 2018 should be read as covering August and
   September only.
 
-With those two excluded, **traffic volume itself stays stable all year** (PSI under 0.04 every month). Most of
-the remaining ALERT months are driven by the model's own prediction error moving against the 2017 reference
-(for example +29.7% in January, +31.9% in April), not by the underlying traffic pattern changing. This points to
-a model-stability issue worth monitoring, more than a change in real-world traffic.
+With those two excluded, **traffic volume itself stays stable all year** (PSI under 0.04 every month). Five
+months still raise an ALERT. In March, May and June the cause is a shift in temperature compared with the same
+months in earlier years, while the model's error fell. Only January (+29.7% error, no temperature shift) and
+April (+31.9% error, together with a temperature shift) show the model itself getting worse. Those two months are
+the ones that deserve investigation; the others reflect an unusual year of weather rather than a failing model.
 
 ## 5. Governance recommendations
 
@@ -102,10 +103,27 @@ a model-stability issue worth monitoring, more than a change in real-world traff
 - **Keep a human in the loop for any public-facing alert.** A transport operations centre operator should be
   able to review and override a flagged hour before it reaches the public, given the known false-alarm rate.
 
-## 6. What this report does not cover
+## 6. Sustainability and resource trade-offs
 
-- Energy or compute cost of training (not measured; see the main Part 3 report for the LSTM-versus-Random-Forest
-  comparison, which found no accuracy benefit from the heavier model).
+- **The heavier model bought no accuracy.** The LSTM (MAE 229.2) did not beat the random forest (MAE 224.0) on
+  2018. It needs a GPU or long CPU time to train, repeated passes over the data (epochs), and its own scaling and
+  windowing code. The random forests train on an ordinary CPU in seconds (the whole local pipeline, including
+  clustering, rules and drift checks, finishes in under a minute without the LSTM). The random forest is therefore
+  the model that serves predictions; the LSTM is kept as an experiment, not deployed.
+- **Re-training cost multiplies.** The drift monitor may call for re-training every few months. Each re-train of
+  the LSTM repeats its full cost, so choosing the lighter model saves energy every cycle, not just once.
+- **Explainability has a cost too.** Explaining the LSTM needed a second (surrogate) model plus SHAP. A
+  tree-based model can be explained directly, with less extra computation and less room for the explanation to
+  differ from the real model.
+- **Proportionate design.** A single corridor with hourly data does not need deep learning to forecast well.
+  Simple features (hour, day of week, holiday) carry most of the signal, so a smaller model is both greener and
+  easier for a transport team to check and maintain.
+- **Not measured.** Energy use and carbon were not measured directly. A future version should log training time
+  and hardware for each run in MLflow so the trade-off can be shown in numbers, not only described.
+
+## 7. What this report does not cover
+
+- Direct measurement of energy use or carbon emissions (see section 6 for the qualitative comparison).
 - Error broken down by the onset and end of rush hour specifically (not measured separately from the broader
   daytime/night split above).
 - Any comparison with a model trained on a different city or climate (no such data available).

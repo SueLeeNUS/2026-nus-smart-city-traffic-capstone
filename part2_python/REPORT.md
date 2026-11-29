@@ -4,7 +4,7 @@ title: "Part 2 Report: Reproducible Traffic Analytics Pipeline"
 
 # Part 2 Report: Reproducible Traffic Analytics Pipeline
 
-Sue Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
+Sook Jing Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
 
 ## 1. Purpose
 

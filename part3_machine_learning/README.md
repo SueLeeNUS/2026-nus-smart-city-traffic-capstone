@@ -1,6 +1,6 @@
 # Capstone Part 3: Traffic Volume and Congestion-Risk Models
 
-Sue Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
+Sook Jing Lee · Smart City Traffic Intelligence capstone · I-94 westbound, Minneapolis–St Paul
 
 This folder builds the Part 3 models on the cleaned hourly file produced in Part 2. It predicts traffic volume,
 flags high-risk hours, looks for patterns, monitors drift and runs a small recommendation tool.
@@ -25,6 +25,14 @@ These rules shape every number in this folder.
 4. **Splits are chronological, never random.** Train on 2012–2017 (outage window excluded), test on 2018.
 5. **Holiday label.** Part 2 uses "No Holiday" for ordinary days. The feature `is_holiday` treats both "No Holiday"
    and the older text "None" as not a holiday, so a holiday cannot be missed by a label mismatch.
+
+## Accident data: a documented proxy, not a real accident dataset
+
+**No real accident dataset was sourced for this project.** The classification task uses a **documented proxy
+label**, `high_risk`, built from traffic volume and weather as the capstone brief describes. It marks hours of
+heavy traffic in poor weather. It is **not** a record or prediction of actual accidents, and the classifier's
+results should be read only as a demonstration of the classification workflow. The risks of this proxy are
+discussed in `BIAS_AND_FAIRNESS_REPORT.md`, section 2.
 
 ## The high-risk label
 
@@ -130,7 +138,7 @@ Outputs: `outputs/metrics/lstm_metrics.csv`, `outputs/metrics/lstm_surrogate_imp
 ## How to run
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib joblib   # core dependencies
+pip install -r requirements.txt   # core + optional packages (see the file)
 python run_all.py                  # full pipeline; logs to logs/pipeline.log
 python -m unittest discover -s tests -v
 ```
