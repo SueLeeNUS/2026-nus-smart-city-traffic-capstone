@@ -58,7 +58,9 @@ the model; precision, recall and PR-AUC are.
 The random forest with the full feature set clearly outperforms the time-only ablation (PR-AUC 0.413 vs. 0.262),
 showing that temperature, rainfall and cloud cover add real information beyond the hour and day of week alone.
 The classifier never sees the weather category, `traffic_volume` or `snow_1h` directly, because these define the
-label; it is given only time features plus the measured temperature, rainfall and cloud cover.
+label; it is given only time features plus the measured temperature, rainfall and cloud cover. A leakage check
+confirms why: adding the weather category lifts PR-AUC from 0.413 to 0.918, and adding traffic volume as well gives
+a perfect 1.000, because the model then just reads back the rule that defines the label (table in the README).
 
 ## 4. The high-risk label
 

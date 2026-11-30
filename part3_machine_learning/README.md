@@ -91,6 +91,23 @@ discussed in `BIAS_AND_FAIRNESS_REPORT.md`, section 2.
 Each hour keeps its most severe weather label (the Part 2 rule). This gives **3,133 of 40,575 hours (7.7%)**.
 A first-row-in-file rule would give 2,964 (7.3%) instead; it is not used here.
 
+### Why the classifier does not use the weather category (leakage check)
+
+The brief asks both models to share one feature set that includes weather encodings. Both do include weather:
+measured temperature, rainfall and cloud cover. The classifier leaves out only the weather **category**
+(`weather_main`), because the label is built from it. A check on the 2018 test year shows what including it would do
+(random forest, same settings):
+
+| Classifier inputs | PR-AUC | Recall | Accuracy |
+|---|---|---|---|
+| Used: time + temperature, rainfall, cloud cover | 0.413 | 0.727 | 0.835 |
+| Plus the weather category | 0.918 | 0.990 | 0.979 |
+| Plus the weather category and traffic volume | 1.000 | 1.000 | 1.000 |
+
+The jump is not a better model. With both label columns the classifier scores a perfect 1.000 because it simply
+reads the rule back, which is leakage. The regressor does use the weather category, because its target (traffic
+volume) is not defined by weather.
+
 ## Saved models
 
 The trained models are in `models/` (saved with scikit-learn 1.9 and joblib; `python run_all.py` recreates them):
